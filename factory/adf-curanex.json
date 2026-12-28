@@ -1,0 +1,12 @@
+{
+	"name": "adf-curanex",
+	"properties": {
+		"globalParameters": {
+			"mail_receipent": {
+				"type": "string",
+				"value": "hpimadushanka33@gmail.com"
+			}
+		}
+	},
+	"location": "southeastasia"
+}
