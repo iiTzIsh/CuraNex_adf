@@ -1,0 +1,11 @@
+{
+	"name": "PL_SEND_EMAIL",
+	"properties": {
+		"parameters": {
+			"adf_run_id": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}
