@@ -288,7 +288,7 @@
 							"source": {
 								"type": "AzureSqlSource",
 								"sqlReaderQuery": {
-									"value": "select * from ctrl.audit_log where adf_run_id='@{pipeline().parameters.adf_run_id}'",
+									"value": "select\n  case when a.stage='SILVER_TO_GOLD' then c.gold_table_name else c.silver_table_name end as [Table],\n  case when a.stage='SILVER_TO_GOLD' then 'Gold' else 'Silver' end as [Layer],\n  c.load_type as [Load Type],\n  case when a.status='SUCCESS' and a.records_written=0 then 'No new data'\n       else isnull(format(a.records_written,'N0'),'-') end as [Rows],\n  isnull(format(dateadd(minute,330,a.start_time),'HH:mm:ss'),'-') as [Started],\n  case when a.end_time is null then '-'\n       else concat(datediff(second,a.start_time,a.end_time)/60,'m ',\n                   datediff(second,a.start_time,a.end_time)%60,'s') end as [Duration],\n  a.status as [Status]\nfrom ctrl.audit_log a\njoin ctrl.table_config c on c.table_id=a.table_id\nwhere a.adf_run_id='@{pipeline().parameters.adf_run_id}'\norder by a.stage desc, a.table_id",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00",
@@ -313,7 +313,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"variableName": "body_header",
-							"value": "Ingestion and Transformation process for curanex project has ben completed and blow is the status:"
+							"value": "<div style='font-family:Arial,sans-serif;max-width:800px;color:#101828'><div style='background:#12355b;color:#ffffff;padding:20px'><div style='font-size:22px;font-weight:bold'>Curanex Data Platform</div><div style='font-size:13px;padding-top:6px'>Daily load report | @{pipeline().globalParameters.env} | @{formatDateTime(addMinutes(utcNow(),330),'dd MMM yyyy, HH:mm')} Sri Lanka time</div></div><p style='font-size:15px'>The data load has finished. The status of each table is below.</p>"
 						}
 					},
 					{
@@ -327,7 +327,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"variableName": "body_footer",
-							"value": "For any support reach out to abc@gmail.com"
+							"value": "<p style='font-size:12px;color:#667085;padding-top:12px'>Run ID: @{pipeline().parameters.adf_run_id}<br>Automatic message from Azure Data Factory.</p></div>"
 						}
 					},
 					{
@@ -1016,7 +1016,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "update ctrl.watermark\nset watermark_value=SYSUTCDATETIME()\nwhere table_id=@{pipeline().parameters.table_id}",
+													"value": "update ctrl.watermark\nset watermark_value='@{variables('load_start')}'\nwhere table_id=@{pipeline().parameters.table_id}",
 													"type": "Expression"
 												}
 											}
@@ -1032,7 +1032,7 @@
 						"type": "Switch",
 						"dependsOn": [
 							{
-								"activity": "Check load Type",
+								"activity": "Set Load Start",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -1064,7 +1064,7 @@
 												"source": {
 													"type": "PostgreSqlV2Source",
 													"query": {
-														"value": "select * from PUBLIC.@{activity('Read_Table_Details').output.firstRow.source_table_name}\n@{\n    if(equals(activity('Read_Table_Details').output.firstRow.load_type,'FULL')\n         ,'',\n         concat(\n            'where ',activity('Read_Table_Details').output.firstRow.watermark_column  ,' > ', '''',variables('watermark_value'),''''\n         )\n    )\n}",
+														"value": "select * from PUBLIC.@{activity('Read_Table_Details').output.firstRow.source_table_name}\n@{if(equals(activity('Read_Table_Details').output.firstRow.load_type,'FULL'),'',\nconcat('where ',activity('Read_Table_Details').output.firstRow.watermark_column,\n' > ''',variables('watermark_value'),''' and ',\nactivity('Read_Table_Details').output.firstRow.watermark_column,\n' <= ''',variables('load_start'),''''))}",
 														"type": "Expression"
 													},
 													"queryTimeout": "02:00:00"
@@ -1136,6 +1136,10 @@
 															"value": "@variables('watermark_value')",
 															"type": "Expression"
 														},
+														"modifiedDatetimeEnd": {
+															"value": "@variables('load_start')",
+															"type": "Expression"
+														},
 														"deleteFilesAfterCompletion": false
 													},
 													"formatSettings": {
@@ -1181,6 +1185,30 @@
 								}
 							]
 						}
+					},
+					{
+						"name": "Set Load Start",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "Check load Type",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "load_start",
+							"value": {
+								"value": "@formatDateTime(utcNow(),'yyyy-MM-ddTHH:mm:ss')",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"policy": {
@@ -1201,6 +1229,9 @@
 						"type": "String"
 					},
 					"watermark_value": {
+						"type": "String"
+					},
+					"load_start": {
 						"type": "String"
 					}
 				},
