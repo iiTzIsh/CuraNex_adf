@@ -368,6 +368,37 @@
 								"type": "Expression"
 							}
 						}
+					},
+					{
+						"name": "Check Run Result",
+						"type": "IfCondition",
+						"dependsOn": [
+							{
+								"activity": "Send Email",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"expression": {
+								"value": "@greater(activity('Checkd overall faild counts').output.firstRow.count,0)",
+								"type": "Expression"
+							},
+							"ifTrueActivities": [
+								{
+									"name": "Fail1",
+									"type": "Fail",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "One or more tables failed",
+										"errorCode": "500"
+									}
+								}
+							]
+						}
 					}
 				],
 				"policy": {
@@ -676,7 +707,7 @@
 						"typeProperties": {
 							"variableName": "start_time",
 							"value": {
-								"value": "@formatDateTime(utcNow(),'yyyy-MM-dd_hh:mm:ss')",
+								"value": "@formatDateTime(utcNow(),'yyyy-MM-dd_HH:mm:ss')",
 								"type": "Expression"
 							}
 						}
@@ -1092,6 +1123,19 @@
 											]
 										}
 									]
+								}
+							],
+							"defaultActivities": [
+								{
+									"name": "Fail activity",
+									"description": "",
+									"type": "Fail",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Unknown source_system",
+										"errorCode": "500"
+									}
 								}
 							]
 						}
