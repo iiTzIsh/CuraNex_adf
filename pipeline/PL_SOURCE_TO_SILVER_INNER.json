@@ -458,6 +458,19 @@
 								}
 							]
 						}
+					],
+					"defaultActivities": [
+						{
+							"name": "Fail activity",
+							"description": "",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Unknown source_system",
+								"errorCode": "500"
+							}
+						}
 					]
 				}
 			},
