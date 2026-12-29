@@ -186,6 +186,37 @@
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "Check Run Result",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "Send Email",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@greater(activity('Checkd overall faild counts').output.firstRow.count,0)",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "Fail1",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "One or more tables failed",
+								"errorCode": "500"
+							}
+						}
+					]
+				}
 			}
 		],
 		"parameters": {
