@@ -313,7 +313,10 @@
 						"userProperties": [],
 						"typeProperties": {
 							"variableName": "body_header",
-							"value": "<div style='font-family:Arial,sans-serif;max-width:800px;color:#101828'><div style='background:#12355b;color:#ffffff;padding:20px'><div style='font-size:22px;font-weight:bold'>Curanex Data Platform</div><div style='font-size:13px;padding-top:6px'>Daily load report | @{pipeline().globalParameters.env} | @{formatDateTime(addMinutes(utcNow(),330),'dd MMM yyyy, HH:mm')} Sri Lanka time</div></div><p style='font-size:15px'>The data load has finished. The status of each table is below.</p>"
+							"value": {
+								"value": "<div style='font-family:Arial,sans-serif;max-width:800px;color:#101828'><div style='background:#12355b;color:#ffffff;padding:20px'><div style='font-size:22px;font-weight:bold'>Curanex Data Platform</div><div style='font-size:13px;padding-top:6px'>Daily load report | @{pipeline().globalParameters.env} | @{formatDateTime(addMinutes(utcNow(),330),'dd MMM yyyy, HH:mm')} Sri Lanka time</div></div><p style='font-size:15px'>The data load has finished. The status of each table is below.</p>",
+								"type": "Expression"
+							}
 						}
 					},
 					{
@@ -327,7 +330,10 @@
 						"userProperties": [],
 						"typeProperties": {
 							"variableName": "body_footer",
-							"value": "<p style='font-size:12px;color:#667085;padding-top:12px'>Run ID: @{pipeline().parameters.adf_run_id}<br>Automatic message from Azure Data Factory.</p></div>"
+							"value": {
+								"value": "<p style='font-size:12px;color:#667085;padding-top:12px'>Run ID: @{pipeline().parameters.adf_run_id}<br>Automatic message from Azure Data Factory.</p></div>",
+								"type": "Expression"
+							}
 						}
 					},
 					{
@@ -1697,7 +1703,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Started",
+				"runtimeState": "Stopped",
 				"pipelines": [
 					{
 						"pipelineReference": {
