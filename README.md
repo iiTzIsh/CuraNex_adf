@@ -48,11 +48,11 @@ Azure Data Factory, Azure Databricks, Delta Lake, Unity Catalog, ADLS Gen2, Azur
 ### Master pipeline
 ![Master pipeline](docs/images/pl_master.png)
 
+### Master pipeline
+![Inner pipeline](docs/images/pl_inner.png)
+
 ### Success email
 ![Success email](docs/images/email_success.png)
 
 ### Failure email
 ![Failure email](docs/images/email_failed.png)
-
-### Watermark test
-![Watermark test](docs/images/watermark_test.png)
