@@ -8,15 +8,8 @@ An end-to-end Azure data platform for a hospital network. It loads data from Pos
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  PG[(Neon PostgreSQL)] --> ADF[Azure Data Factory]
-  CSV[CSV files in ADLS] --> ADF
-  ADF --> L[Landing] --> B[(Bronze)] --> S[(Silver)] --> G[(Gold)]
-  G --> D[Dashboard and Genie]
-  C[(Azure SQL<br/>config, watermark, audit)] -. controls .-> ADF
-  ADF --> E[Logic App email]
-```
+![Architecture](docs/images/Curanex_architecture.png)
+
 
 ## Tech stack
 Azure Data Factory, Azure Databricks, Delta Lake, Unity Catalog, ADLS Gen2, Azure SQL Database, Key Vault, Logic Apps, GitHub
