@@ -2,9 +2,7 @@
 
 An end-to-end Azure data platform for a hospital network. It loads data from PostgreSQL and CSV files through landing, bronze, silver and gold layers, logs every table, and emails a status report after each run.
 
-**To add a table from an existing source, add a row to the control table. No new pipeline is needed.**
-
-> Databricks notebooks: [Curanex-adb-repo](https://github.com/YOUR_USERNAME/Curanex-adb-repo)
+> Databricks notebooks: [Curanex-adb-repo](https://github.com/iiTzIsh/Curanex-adb-repo)
 
 ## Architecture
 
